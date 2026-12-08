@@ -1,0 +1,21 @@
+# Eval against the gold set produced by the latest 'judge label' run (no file copying).
+#   twverdict judge label -c examples/judge-label.yaml
+#   twverdict eval -c examples/eval-from-gold.yaml
+suite: ticket-routing-on-gold
+labels: [billing, technical, account, shipping, other]
+
+data:
+  from_run: latest            # or a run id; label_field is taken from that run
+  input_field: text
+
+models:
+  main:
+    provider: openai
+    model: mock-mini
+    endpoints: [{ url: "http://127.0.0.1:8765/v1", auth: { type: none } }]
+
+prompt:
+  template_file: prompts/route.j2
+
+storage:
+  path: ../.twverdict

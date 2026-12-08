@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "twverdict"
+version = "0.1.0"
+description = "Config-driven evaluation toolkit for LLM classification systems: LLM-as-judge panels and a fast prompt-iteration loop with self-contained HTML dashboards."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+    "pydantic>=2.6",
+    "ruamel.yaml>=0.18",
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "jsonpath-ng>=1.6",
+]
+
+[project.optional-dependencies]
+aws = ["botocore>=1.34"]
+dev = ["pytest>=8", "ruff>=0.5", "botocore>=1.34"]
+
+[project.scripts]
+twverdict = "twverdict.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/twverdict"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/twverdict/dashboard/assets" = "twverdict/dashboard/assets"
+"src/twverdict/config/templates" = "twverdict/config/templates"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008"]

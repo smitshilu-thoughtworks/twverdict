@@ -1,0 +1,84 @@
+# twverdict suite config
+# ---------------------------------------------------------------------------
+# One file drives both commands:
+#   twverdict eval -c twverdict.yaml          prompt iteration against gold labels
+#   twverdict judge label -c twverdict.yaml   build a gold set from a judge panel
+#   twverdict judge score -c twverdict.yaml   score production predictions vs the panel
+# Every CLI flag can also be set here; the CLI wins. Full reference: README.md.
+
+suite: ticket-routing                 # used in run ids and dashboard titles
+
+# The fixed label set. The confusion matrix always has exactly these rows/columns.
+labels: [billing, technical, account, other]
+
+data:
+  path: data/sample.jsonl             # .jsonl, .json or .csv
+  id_field: id                        # stable record id (used to match runs for flips)
+  input_field: text                   # or a list: [subject, body]
+  label_field: label                  # gold label column (eval); output column (judge label)
+  # prediction_field: predicted       # production prediction column (judge score)
+  # from_run: latest                  # eval on the gold set of a 'judge label' run instead of path
+  # limit: 50                         # only the first N records (quick smoke runs)
+
+models:
+  main:
+    provider: openai                  # openai | anthropic | bedrock | azure_openai | generic
+    model: gpt-4.1-mini
+    endpoints:
+      - url: https://api.openai.com/v1
+        auth: { type: bearer, token: "${OPENAI_API_KEY}" }   # secrets: env vars only
+      # Add more endpoints/keys to rotate across them and fail over on 429/401:
+      # - url: https://api.openai.com/v1
+      #   auth: { type: bearer, token: "${OPENAI_API_KEY_2}" }
+    params: { temperature: 0, max_tokens: 300 }
+    price: { input_per_1m: 0.40, output_per_1m: 1.60 }     # USD per 1M tokens
+    concurrency: 8                    # this provider's own limit (<= execution.workers)
+
+  # second:
+  #   provider: anthropic
+  #   model: claude-haiku-5-5
+  #   endpoints:
+  #     - url: https://api.anthropic.com
+  #       auth: { type: api_key_header, header: x-api-key, key: "${ANTHROPIC_API_KEY}" }
+  #   price: { input_per_1m: 1.0, output_per_1m: 5.0 }
+
+prompt:
+  template_file: prompts/classify.j2  # Jinja2: {{ input }}, {{ record.<field> }}, {{ labels_text }}
+  # system: "You are a careful support-ticket classifier."
+
+parse:
+  mode: auto                          # auto | json | label | regex
+  json_field: label
+  reasoning_field: reasoning
+
+# --- eval -------------------------------------------------------------------
+target: { model: main }               # optional when only one model is defined
+# baseline: <run-id>                  # auto-compare every run against this one
+
+# --- judge ------------------------------------------------------------------
+panel:
+  - model: main
+    repeats: 3                        # 3 judges: main#0, main#1, main#2
+    temperatures: [0.0, 0.7, 1.0]     # per-repeat temperature (variance sampling)
+    # seeds: auto                     # or a list; 'auto' = base_seed + repeat index
+agreement: unanimous                  # unanimous | majority | {fraction: 0.8}
+
+# --- CI gates (exit code 1 when any fails) ----------------------------------
+gates:
+  # min_accuracy: 0.85
+  # max_accuracy_drop: 0.02           # vs baseline, absolute (0.02 = 2 points)
+  # min_coverage: 0.6                 # judge
+  # max_parse_failure_rate: 0.05
+
+# --- client safety ----------------------------------------------------------
+redact:
+  fields: []                          # e.g. [customer_email, account.number]
+  patterns: []                        # regexes, e.g. ['[\w.+-]+@[\w-]+\.[\w.]+']
+
+storage:
+  path: .twverdict                    # point at shared storage for a team
+
+execution:
+  workers: 16
+  cache: true                         # --no-cache to force fresh calls
+  retry: { max_attempts: 5, base_delay: 1.0, max_delay: 30.0 }

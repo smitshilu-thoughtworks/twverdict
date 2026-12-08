@@ -1,0 +1,40 @@
+{"id": "T001", "text": "I was charged twice for my March subscription. Please refund the duplicate payment.", "label": "billing", "predicted": "billing", "customer_email": "ana.lima@example.com"}
+{"id": "T002", "text": "The mobile app crashes as soon as I open the settings screen on Android 14.", "label": "technical", "predicted": "technical", "customer_email": "j.okafor@example.com"}
+{"id": "T003", "text": "How do I change the email address on my profile?", "label": "account", "predicted": "account", "customer_email": "mei.chen@example.com"}
+{"id": "T004", "text": "My package was supposed to arrive Tuesday and tracking hasn't updated in five days.", "label": "shipping", "predicted": "shipping", "customer_email": "r.patel@example.com"}
+{"id": "T005", "text": "Do you have an office in Berlin? I'd like to drop off some documents.", "label": "other", "predicted": "other", "customer_email": "l.schmidt@example.com"}
+{"id": "T006", "text": "Can I get an invoice with my company's VAT number on it?", "label": "billing", "predicted": "account", "customer_email": "finance@acme.example"}
+{"id": "T007", "text": "I can't log in. It says my password is wrong but I just reset it.", "label": "account", "predicted": "technical", "customer_email": "s.novak@example.com"}
+{"id": "T008", "text": "The website shows a 500 error when I try to upload a profile photo.", "label": "technical", "predicted": "technical", "customer_email": "d.mensah@example.com"}
+{"id": "T009", "text": "Please cancel my subscription and stop charging my card.", "label": "billing", "predicted": "billing", "customer_email": "k.ito@example.com"}
+{"id": "T010", "text": "The courier left my parcel at the wrong address.", "label": "shipping", "predicted": "shipping", "customer_email": "m.rossi@example.com"}
+{"id": "T011", "text": "Is there a student discount?", "label": "billing", "predicted": "other", "customer_email": "t.nguyen@example.com"}
+{"id": "T012", "text": "Two-factor authentication codes never arrive by SMS.", "label": "account", "predicted": "technical", "customer_email": "a.haddad@example.com"}
+{"id": "T013", "text": "Sync between the desktop app and the phone stopped working after the update.", "label": "technical", "predicted": "technical", "customer_email": "p.kowalski@example.com"}
+{"id": "T014", "text": "I want to delete my account and all my data.", "label": "account", "predicted": "account", "customer_email": "e.walsh@example.com"}
+{"id": "T015", "text": "Can you ship to Iceland? I don't see it in the country list.", "label": "shipping", "predicted": "shipping", "customer_email": "g.jonsson@example.com"}
+{"id": "T016", "text": "Your support agent yesterday was fantastic, just wanted to say thanks!", "label": "other", "predicted": "other", "customer_email": "b.adeyemi@example.com"}
+{"id": "T017", "text": "My refund for the returned item still hasn't shown up on my card.", "label": "billing", "predicted": "shipping", "customer_email": "c.martin@example.com"}
+{"id": "T018", "text": "The export to CSV button does nothing in Firefox.", "label": "technical", "predicted": "technical", "customer_email": "h.yilmaz@example.com"}
+{"id": "T019", "text": "I need to merge two accounts I created by mistake.", "label": "account", "predicted": "account", "customer_email": "o.garcia@example.com"}
+{"id": "T020", "text": "Package arrived damaged, the box was crushed.", "label": "shipping", "predicted": "shipping", "customer_email": "n.dubois@example.com"}
+{"id": "T021", "text": "Are you hiring? I'd love to work on your support team.", "label": "other", "predicted": "other", "customer_email": "f.ali@example.com"}
+{"id": "T022", "text": "My card was declined but my bank says there is no problem.", "label": "billing", "predicted": "billing", "customer_email": "y.kim@example.com"}
+{"id": "T023", "text": "Notifications are delayed by hours on iOS.", "label": "technical", "predicted": "technical", "customer_email": "w.brown@example.com"}
+{"id": "T024", "text": "How do I add a second user to my team plan?", "label": "account", "predicted": "billing", "customer_email": "admin@globex.example"}
+{"id": "T025", "text": "Express shipping took longer than standard would have. Can I get the difference refunded?", "label": "shipping", "predicted": "billing", "customer_email": "z.farah@example.com"}
+{"id": "T026", "text": "What are your opening hours over the holidays?", "label": "other", "predicted": "other", "customer_email": "u.costa@example.com"}
+{"id": "T027", "text": "The price on the checkout page is different from the price on the product page.", "label": "billing", "predicted": "technical", "customer_email": "v.ivanova@example.com"}
+{"id": "T028", "text": "Dark mode makes some text invisible in the reports view.", "label": "technical", "predicted": "technical", "customer_email": "i.santos@example.com"}
+{"id": "T029", "text": "I never received the verification email when signing up.", "label": "account", "predicted": "account", "customer_email": "q.larsen@example.com"}
+{"id": "T030", "text": "Can I change the delivery address after the order has shipped?", "label": "shipping", "predicted": "shipping", "customer_email": "x.moreau@example.com"}
+{"id": "T031", "text": "Do you have a public API and where is the documentation?", "label": "technical", "predicted": "other", "customer_email": "dev@initech.example"}
+{"id": "T032", "text": "I was billed after my free trial even though I cancelled during the trial.", "label": "billing", "predicted": "billing", "customer_email": "j.murphy@example.com"}
+{"id": "T033", "text": "My username shows someone else's name after the last login.", "label": "account", "predicted": "technical", "customer_email": "r.kaur@example.com"}
+{"id": "T034", "text": "Tracking says delivered but nothing is at my door.", "label": "shipping", "predicted": "shipping", "customer_email": "s.berg@example.com"}
+{"id": "T035", "text": "Do you donate to any charities?", "label": "other", "predicted": "other", "customer_email": "a.romero@example.com"}
+{"id": "T036", "text": "Search results take more than 30 seconds to load.", "label": "technical", "predicted": "technical", "customer_email": "k.osei@example.com"}
+{"id": "T037", "text": "I'd like to switch from monthly to annual billing.", "label": "billing", "predicted": "billing", "customer_email": "l.weber@example.com"}
+{"id": "T038", "text": "Can I transfer my account to my colleague when I leave the company?", "label": "account", "predicted": "account", "customer_email": "m.sato@example.com"}
+{"id": "T039", "text": "Customs fees were charged on delivery, which wasn't mentioned at checkout.", "label": "shipping", "predicted": "billing", "customer_email": "e.nowak@example.com"}
+{"id": "T040", "text": "Hmm.", "label": "other", "predicted": "garbage", "customer_email": "anon@example.com"}

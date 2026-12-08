@@ -1,0 +1,11 @@
+Classify the customer support ticket into exactly one label.
+
+Labels: {{ labels_text }}
+
+Ticket:
+"""
+{{ input }}
+"""
+
+Respond with JSON only:
+{"reasoning": "<one sentence>", "label": "<label>"}

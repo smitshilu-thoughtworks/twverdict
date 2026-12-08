@@ -1,0 +1,46 @@
+# Build a gold set with a judge panel (5 judges: 3 repeats of one model, 2 of another).
+#   twverdict judge label -c examples/judge-label.yaml
+#   twverdict judge label -c examples/judge-label.yaml --agreement majority
+suite: ticket-gold
+labels: [billing, technical, account, shipping, other]
+
+data:
+  path: data/tickets.jsonl
+  input_field: text
+  label_field: label          # name of the column written to labelled.jsonl
+                              # (input gold labels are ignored in label mode)
+
+models:
+  large:
+    provider: openai
+    model: mock-large
+    endpoints: [{ url: "http://127.0.0.1:8765/v1", auth: { type: none } }]
+    price: { input_per_1m: 0.40, output_per_1m: 1.60 }
+  mini:
+    provider: openai
+    model: mock-mini
+    endpoints: [{ url: "http://127.0.0.1:8765/v1", auth: { type: none } }]
+    price: { input_per_1m: 0.10, output_per_1m: 0.40 }
+
+prompt:
+  template_file: prompts/route_v2.j2
+
+panel:
+  - model: large
+    repeats: 3
+    temperatures: [0.0, 0.7, 1.0]   # variance sampling
+  - model: mini
+    repeats: 2
+    temperatures: [0.0]             # stability check: same temperature,
+    seeds: auto                     # distinct seeds, so repeats are distinct calls
+
+agreement: unanimous
+
+gates:
+  min_coverage: 0.5
+
+redact:
+  fields: [customer_email]
+
+storage:
+  path: ../.twverdict

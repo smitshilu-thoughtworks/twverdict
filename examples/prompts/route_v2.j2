@@ -1,0 +1,16 @@
+You route customer support tickets. Pick exactly one label.
+
+Labels: {{ labels_text }}
+- billing: charges, refunds, invoices, prices, plans, payment methods
+- technical: bugs, errors, crashes, performance, integrations, API
+- account: login, profile, users, verification, account lifecycle
+- shipping: delivery, tracking, couriers, damaged parcels, customs
+- other: anything else
+
+Ticket:
+"""
+{{ input }}
+"""
+
+Respond with JSON only:
+{"reasoning": "<one sentence>", "label": "<label>"}

@@ -1,0 +1,38 @@
+# Score production predictions (the 'predicted' column) against panel consensus.
+#   twverdict judge score -c examples/judge-score.yaml
+suite: ticket-prod-score
+labels: [billing, technical, account, shipping, other]
+
+data:
+  path: data/tickets.jsonl
+  input_field: text
+  prediction_field: predicted
+
+models:
+  large:
+    provider: openai
+    model: mock-large
+    endpoints: [{ url: "http://127.0.0.1:8765/v1", auth: { type: none } }]
+  mini:
+    provider: openai
+    model: mock-mini
+    endpoints: [{ url: "http://127.0.0.1:8765/v1", auth: { type: none } }]
+
+prompt:
+  template_file: prompts/route_v2.j2
+
+panel:
+  - { model: large, repeats: 3, temperatures: [0.0, 0.5, 0.9] }
+  - { model: mini, repeats: 1 }
+
+agreement: { fraction: 0.75 }
+
+gates:
+  min_accuracy: 0.6
+  min_coverage: 0.6
+
+redact:
+  fields: [customer_email]
+
+storage:
+  path: ../.twverdict

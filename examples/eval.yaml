@@ -1,0 +1,38 @@
+# Prompt-iteration example. Start the mock first:  python examples/mock_server.py
+#   twverdict eval -c examples/eval.yaml
+#   twverdict eval -c examples/eval.yaml --set prompt.template_file=prompts/route_v2.j2 --baseline latest
+suite: ticket-routing
+labels: [billing, technical, account, shipping, other]
+
+data:
+  path: data/tickets.jsonl
+  input_field: text
+  label_field: label
+
+models:
+  main:
+    provider: openai
+    model: mock-large
+    endpoints:
+      - url: http://127.0.0.1:8765/v1
+        auth: { type: none }
+    params: { temperature: 0 }
+    price: { input_per_1m: 0.40, output_per_1m: 1.60 }
+    concurrency: 8
+
+prompt:
+  template_file: prompts/route.j2
+
+gates:
+  min_accuracy: 0.6
+  max_accuracy_drop: 0.05
+
+redact:
+  fields: [customer_email]
+  patterns: ['[\w.+-]+@[\w-]+\.[\w.]+']
+
+storage:
+  path: ../.twverdict
+
+execution:
+  workers: 8

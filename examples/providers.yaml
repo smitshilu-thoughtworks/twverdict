@@ -1,0 +1,88 @@
+# Reference only (not runnable as-is): every provider adapter and auth type.
+# Copy the blocks you need into your suite's `models:` section.
+suite: provider-reference
+labels: [yes, no]
+data: { path: data/tickets.jsonl }
+prompt: { template: "{{ input }}" }
+
+models:
+  openai:
+    provider: openai
+    model: gpt-4.1-mini
+    endpoints:
+      - name: key-a
+        url: https://api.openai.com/v1
+        auth: { type: bearer, token: "${OPENAI_API_KEY}" }
+      - name: key-b                       # rotated + failover on 429/401
+        url: https://api.openai.com/v1
+        auth: { type: bearer, token: "${OPENAI_API_KEY_2}" }
+    price: { input_per_1m: 0.40, output_per_1m: 1.60 }
+    concurrency: 32
+
+  anthropic:
+    provider: anthropic
+    model: claude-haiku-5-5
+    endpoints:
+      - url: https://api.anthropic.com
+        auth: { type: api_key_header, header: x-api-key, key: "${ANTHROPIC_API_KEY}" }
+    params: { max_tokens: 300, temperature: 0 }
+
+  bedrock:
+    provider: bedrock
+    model: anthropic.claude-haiku-5-5-v1:0
+    endpoints:
+      - url: https://bedrock-runtime.us-east-1.amazonaws.com
+        auth:
+          type: sigv4
+          region: us-east-1
+          access_key_id: "${AWS_ACCESS_KEY_ID}"        # omit both to use the AWS credential chain
+          secret_access_key: "${AWS_SECRET_ACCESS_KEY}"
+
+  azure:
+    provider: azure_openai
+    model: gpt-4o-mini                     # used as the deployment name unless `deployment` is set
+    endpoints:
+      - url: https://my-resource.openai.azure.com
+        deployment: gpt4o-mini-prod
+        api_version: "2024-10-21"
+        auth: { type: api_key_header, header: api-key, key: "${AZURE_OPENAI_KEY}" }
+      - url: https://my-resource-eu.openai.azure.com
+        deployment: gpt4o-mini-prod
+        auth:
+          type: azure_ad                   # OAuth2 client credentials, cached + refreshed
+          tenant_id: my-tenant-id
+          client_id: "${AZURE_CLIENT_ID}"
+          client_secret: "${AZURE_CLIENT_SECRET}"
+
+  local:
+    provider: openai                       # vLLM / Ollama / LM Studio speak the same API
+    model: llama3.1:8b
+    endpoints: [{ url: "http://localhost:11434/v1", auth: { type: none } }]
+
+  gateway:
+    provider: openai
+    model: internal-model
+    endpoints:
+      - url: https://llm-gateway.internal/v1
+        auth: { type: basic, username: svc-eval, password: "${GATEWAY_PASSWORD}" }
+      - url: https://llm-gateway-backup.internal/v1
+        auth: { type: query_param, param: api_key, key: "${GATEWAY_KEY}" }
+      - url: https://llm-gateway-legacy.internal/v1
+        auth:
+          type: headers
+          headers: { X-Team: evals, X-Api-Token: "${LEGACY_TOKEN}" }
+
+  my_service:                              # your own service as the eval target
+    provider: generic
+    endpoints:
+      - url: https://classifier.internal
+        auth: { type: bearer, token: "${CLASSIFIER_TOKEN}" }
+    generic:
+      request:
+        path: /v2/classify
+        method: POST
+        body: { text: "{{ prompt }}", options: "{{ params }}" }
+      response:
+        text: $.result.label
+        tokens_in: $.usage.input
+        tokens_out: $.usage.output
